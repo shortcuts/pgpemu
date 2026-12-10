@@ -1389,4 +1389,80 @@ class DeviceViewModelTest {
 
             assertEquals(0, repository.disconnectCalls)
         }
+
+    @Test
+    fun `leaving the screen while picking a file keeps the link and disconnects after returning`() =
+        runTest {
+            val repository = FakeBleControlRepository()
+            val viewModel = DeviceViewModel(repository)
+            viewModel.connectTo("AA:BB:CC:DD:EE:02")
+            repository.setConnectionState(ConnectionState.Ready)
+            dispatcher.scheduler.runCurrent()
+
+            viewModel.setPickingFile(true)
+            viewModel.setForeground(false)
+            dispatcher.scheduler.runCurrent()
+            assertEquals(0, repository.disconnectCalls)
+
+            viewModel.setForeground(true)
+            viewModel.setPickingFile(false)
+            dispatcher.scheduler.runCurrent()
+
+            viewModel.setForeground(false)
+            dispatcher.scheduler.runCurrent()
+            assertEquals(1, repository.disconnectCalls)
+        }
+
+    @Test
+    fun `returning to foreground clears pickingFile even without a picker result`() =
+        runTest {
+            val repository = FakeBleControlRepository()
+            val viewModel = DeviceViewModel(repository)
+            viewModel.connectTo("AA:BB:CC:DD:EE:02")
+            repository.setConnectionState(ConnectionState.Ready)
+            dispatcher.scheduler.runCurrent()
+
+            viewModel.setPickingFile(true)
+            viewModel.setForeground(false)
+            dispatcher.scheduler.runCurrent()
+            assertEquals(0, repository.disconnectCalls)
+
+            viewModel.setForeground(true)
+            viewModel.setForeground(false)
+            dispatcher.scheduler.runCurrent()
+            assertEquals(1, repository.disconnectCalls)
+        }
+
+    @Test
+    fun `leaving the screen in provisioning mode keeps the link so import succeeds on return`() =
+        runTest {
+            val repository = FakeBleControlRepository()
+            repository.stubResponse(
+                Opcode.GET_DEVICE_INFO,
+                Result.success(ResponseFrame(StatusCode.OK, Opcode.GET_DEVICE_INFO.toByte(), deviceInfoBytes(4, 4, flags = 1))),
+            )
+            for (op in listOf(Opcode.PROVISION_SECRETS, Opcode.RESTART)) {
+                repository.stubResponse(op, Result.success(ResponseFrame(StatusCode.OK, op.toByte(), byteArrayOf())))
+            }
+            val viewModel = DeviceViewModel(repository)
+            viewModel.connectTo("AA:BB:CC:DD:EE:02")
+            repository.setConnectionState(ConnectionState.Ready)
+            dispatcher.scheduler.runCurrent()
+
+            viewModel.setForeground(false)
+            dispatcher.scheduler.runCurrent()
+            assertEquals(0, repository.disconnectCalls)
+
+            viewModel.setForeground(true)
+            viewModel.importSecrets(validSecretsCsv())
+            dispatcher.scheduler.runCurrent()
+
+            val sent = repository.sentCommands.map { it.first }
+            val message = viewModel.uiState.value.message
+            repository.setConnectionState(ConnectionState.Disconnected())
+            dispatcher.scheduler.runCurrent()
+
+            assertEquals(listOf(Opcode.GET_DEVICE_INFO, Opcode.PROVISION_SECRETS, Opcode.RESTART), sent)
+            assertEquals(UiMessage.SecretsProvisioned, message)
+        }
 }

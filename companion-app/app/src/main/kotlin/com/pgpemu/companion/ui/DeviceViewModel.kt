@@ -292,6 +292,7 @@ class DeviceViewModel
         private var reconnectJob: Job? = null
         private var currentAddress: String? = null
         private var userDisconnected = false
+        private var pickingFile = false
         private var lastEventSeq: Int? = null
 
         // Default true: the ViewModel is created by a started screen, which then reports every change.
@@ -372,6 +373,10 @@ class DeviceViewModel
         /** Called by the screen with its lifecycle: true at STARTED, false at STOPPED. */
         fun setForeground(visible: Boolean) {
             foreground.value = visible
+            if (visible) {
+                pickingFile = false
+                return
+            }
             val live =
                 _uiState.value.connectionState.let {
                     it is ConnectionState.Connecting ||
@@ -380,7 +385,15 @@ class DeviceViewModel
                         it is ConnectionState.Ready
                 }
             // Pokémon GO calls removeBond() on connect, which kills a link the app still holds.
-            if (!visible && live && _uiState.value.otaProgress == null) disconnect()
+            // Keep the link while a file picker or OTA runs, or in provisioning mode (no PGP services).
+            if (live && _uiState.value.otaProgress == null && !pickingFile && _uiState.value.deviceInfo?.provisioning != true) {
+                disconnect()
+            }
+        }
+
+        /** Marks whether a system file picker is open so STOP does not drop the link mid-pick. */
+        fun setPickingFile(picking: Boolean) {
+            pickingFile = picking
         }
 
         /** Keeps connection count / active profile state fresh while connected — other
@@ -492,6 +505,7 @@ class DeviceViewModel
             if (!clearError && commandLock.isLocked) return
             viewModelScope.launch {
                 commandLock.withLock {
+                    if (_uiState.value.deviceInfo?.provisioning == true) return@withLock
                     _uiState.update { it.copy(isBusy = true, message = if (clearError) null else it.message) }
                     if (_uiState.value.let { it.deviceInfo == null && !it.firmwareOutdated }) fetchDeviceInfo()
                     // A device without secrets runs only the Control Service: nothing else to read.
