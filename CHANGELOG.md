@@ -1,12 +1,5 @@
 # Changelog
 
-## [2.1.0](https://github.com/shortcuts/pgpemu/compare/v2.0.0...v2.1.0) (2026-12-10)
-
-
-### Features
-
-* **companion:** import extractor JSON and default secrets name ([7323ed7](https://github.com/shortcuts/pgpemu/commit/7323ed7d944ad34e8b86e9008cdc3b25d21d672e))
-
 ## [2.0.0](https://github.com/shortcuts/pgpemu/compare/v1.0.1...v2.0.0) (2026-11-16)
 
 
