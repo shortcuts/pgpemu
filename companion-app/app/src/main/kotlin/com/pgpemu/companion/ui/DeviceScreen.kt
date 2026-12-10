@@ -213,7 +213,11 @@ fun DeviceScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    ProvisioningSection(isBusy = uiState.isBusy, onImport = viewModel::importSecrets)
+                    ProvisioningSection(
+                        isBusy = uiState.isBusy,
+                        onPickingFile = viewModel::setPickingFile,
+                        onImport = viewModel::importSecrets,
+                    )
                     DisconnectRow(onDisconnect = viewModel::disconnect)
                 }
             } else if (uiState.connectionState is ConnectionState.Ready) {
@@ -510,11 +514,13 @@ private fun DeviceRow(
 @Composable
 private fun ProvisioningSection(
     isBusy: Boolean,
+    onPickingFile: (Boolean) -> Unit,
     onImport: (String?) -> Unit,
 ) {
     val context = LocalContext.current
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            onPickingFile(false)
             if (uri != null) {
                 onImport(runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() } }.getOrNull())
             }
@@ -523,7 +529,10 @@ private fun ProvisioningSection(
         Text(text = stringResource(R.string.provisioning_body), color = LocalPgpColors.current.text)
         Spacer(modifier = Modifier.height(12.dp))
         Button(
-            onClick = { picker.launch(arrayOf("*/*")) },
+            onClick = {
+                onPickingFile(true)
+                runCatching { picker.launch(arrayOf("*/*")) }.onFailure { onPickingFile(false) }
+            },
             enabled = !isBusy,
             modifier = Modifier.fillMaxWidth(),
         ) { Text(stringResource(R.string.provisioning_import)) }
@@ -1069,11 +1078,13 @@ internal fun DiagnosticsSection(
 internal fun OtaSection(
     progress: Int?,
     isBusy: Boolean,
+    onPickingFile: (Boolean) -> Unit,
     onPicked: (ByteArray?) -> Unit,
 ) {
     val context = LocalContext.current
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            onPickingFile(false)
             if (uri != null) {
                 onPicked(runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull())
             }
@@ -1086,7 +1097,10 @@ internal fun OtaSection(
             LinearProgressIndicator(progress = { progress / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
         } else {
             Button(
-                onClick = { picker.launch(arrayOf("*/*")) },
+                onClick = {
+                    onPickingFile(true)
+                    runCatching { picker.launch(arrayOf("*/*")) }.onFailure { onPickingFile(false) }
+                },
                 enabled = !isBusy,
                 modifier = Modifier.fillMaxWidth(),
             ) { Text(stringResource(R.string.ota_pick)) }

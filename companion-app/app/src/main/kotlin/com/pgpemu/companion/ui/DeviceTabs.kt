@@ -149,7 +149,14 @@ internal fun AboutTab(
 ) = TabList {
     item { DeviceInfoSection(uiState.deviceInfo, uiState.firmwareOutdated) }
     if (uiState.otaSupported) {
-        item { OtaSection(progress = uiState.otaProgress, isBusy = uiState.isBusy, onPicked = viewModel::requestFirmwareUpdate) }
+        item {
+            OtaSection(
+                progress = uiState.otaProgress,
+                isBusy = uiState.isBusy,
+                onPickingFile = viewModel::setPickingFile,
+                onPicked = viewModel::requestFirmwareUpdate,
+            )
+        }
     }
     item { AboutLinksSection() }
 }
