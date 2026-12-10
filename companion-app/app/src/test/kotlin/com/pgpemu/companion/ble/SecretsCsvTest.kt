@@ -25,6 +25,20 @@ class SecretsCsvTest {
     }
 
     @Test
+    fun `defaults the name when the row is missing`() {
+        val text = csv().lines().filterNot { it.startsWith("name,") }.joinToString("\n")
+        assertEquals("Pokemon GO Plus", parseSecretsCsv(text).getOrThrow().name)
+    }
+
+    @Test
+    fun `reads the extractor json with colon separated address`() {
+        val json =
+            "{\n  \"bluetooth\": \"E4:CB:0B:C3:59:63\",\n  \"device\": \"${"ab".repeat(16)}\",\n  \"blob\": \"${"cd".repeat(256)}\"\n}"
+        val expected = parseSecretsCsv(csv(name = "\"Pokemon GO Plus\"")).getOrThrow().toPayload()
+        assertArrayEquals(expected, parseSecretsCsv(json).getOrThrow().toPayload())
+    }
+
+    @Test
     fun `rejects what the firmware would reject`() {
         val bad =
             listOf(
