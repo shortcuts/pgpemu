@@ -82,7 +82,7 @@ Rules:
 
 ## Pre-Commit Validation
 
-Work is NOT complete until format, build, and tests pass. Run after every set of edits, not just at the end.
+Work is NOT complete until format, build, and tests pass. Run after every set of edits, not just at the end. The `verify` skill (`.claude/skills/verify/SKILL.md`) lists the commands.
 
 ```bash
 make format
