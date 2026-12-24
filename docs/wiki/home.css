@@ -10,7 +10,7 @@ h1,h2,h3,p,dl,dd,ol,figure,fieldset{margin:0}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:28px 0}
 header strong{font-weight:700}
 nav{display:flex;gap:24px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
-h1{font:600 clamp(60px,10.4vw,136px)/.84 var(--head);letter-spacing:-.045em;margin-top:64px}
+h1{font:600 clamp(44px,7.4vw,92px)/.95 var(--head);letter-spacing:-.04em;margin-top:64px;text-wrap:balance}
 .led{display:inline-block;width:.17em;height:.17em;border-radius:50%;margin-left:.085em;background:var(--led-off);color:transparent;font-size:1em;line-height:0;overflow:hidden;vertical-align:baseline;box-shadow:inset 0 0 0 2px var(--led-ring)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:80px;margin-top:40px}
 .lead{font-size:23px;line-height:1.42;color:var(--muted);max-width:27em;text-wrap:pretty}
@@ -64,7 +64,7 @@ footer p{max-width:54em}footer p+p{margin-top:12px}
 @media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr) 300px;gap:40px}.pocket img{left:34px;width:232px}section,.warn{grid-template-columns:210px minmax(0,1fr);gap:40px}}
 @media(max-width:720px){
 body{padding:0 20px}html{font-size:18px}header{padding:20px 0}nav{gap:18px}
-h1{margin-top:36px;font-size:clamp(60px,20vw,96px)}
+h1{margin-top:36px;font-size:clamp(40px,12.6vw,72px)}
 .hero{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:26px}.lead{font-size:20px}
 fieldset{margin-top:24px}.pick{gap:6px}.pick label{padding:0 11px;min-width:44px}
 .pocket{width:100%;max-width:380px;margin:0 auto}.pocket img{left:12%;width:76%}
