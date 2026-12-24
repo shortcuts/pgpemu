@@ -1,0 +1,68 @@
+/* Home page only. Colours and fonts come from theme.css. */
+:root{--led-off:color-mix(in srgb,var(--text) 10%,var(--bg));--led-ring:color-mix(in srgb,var(--text) 28%,var(--bg))}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);font:19px/1.5 var(--sans);-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:1120px;padding:0 40px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:3px}
+h1,h2,h3,p,dl,dd,ol,figure,fieldset{margin:0}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:28px 0}
+header strong{font-weight:700}
+nav{display:flex;gap:24px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font:600 clamp(60px,10.4vw,136px)/.84 var(--head);letter-spacing:-.045em;margin-top:64px}
+.led{display:inline-block;width:.17em;height:.17em;border-radius:50%;margin-left:.085em;background:var(--led-off);color:transparent;font-size:1em;line-height:0;overflow:hidden;vertical-align:baseline;box-shadow:inset 0 0 0 2px var(--led-ring)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:80px;margin-top:40px}
+.lead{font-size:23px;line-height:1.42;color:var(--muted);max-width:27em;text-wrap:pretty}
+fieldset{border:0;padding:0;margin-top:34px}
+legend{padding:0;font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pick label{position:relative;display:grid;place-items:center;min-width:46px;min-height:44px;padding:0 14px;border:1.5px dashed var(--accent);border-radius:7px;cursor:pointer;font-weight:600}
+.pick label:hover{background:var(--surface)}
+.pick label:has(:checked){background:var(--accent);color:var(--bg);border-style:solid}
+.pick label:has(:focus-visible){outline:2px solid var(--text);outline-offset:3px}
+.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.says{display:grid;margin-top:12px;color:var(--muted)}
+.says span{grid-area:1/1;visibility:hidden}
+:root:has(#l0:checked) .s0,:root:has(#la:checked) .sa,:root:has(#l1:checked) .s1,:root:has(#l2:checked) .s2,:root:has(#l3:checked) .s3,:root:has(#l4:checked) .s4{visibility:visible}
+/* Timings from pgp_led_pattern.c: advertising 500 ms of 2 s, connected n pulses of 200 ms, then a gap of 1200 ms. */
+:root:has(#la:checked) .led{animation:adv 2s step-end infinite}
+:root:has(#l1:checked) .led{animation:c1 1.6s step-end infinite}
+:root:has(#l2:checked) .led{animation:c2 2s step-end infinite}
+:root:has(#l3:checked) .led{animation:c3 2.4s step-end infinite}
+:root:has(#l4:checked) .led{animation:c4 2.8s step-end infinite}
+@keyframes adv{0%{background:var(--dot);box-shadow:0 0 .22em var(--dot)}25%,to{background:var(--led-off);box-shadow:inset 0 0 0 2px var(--led-ring)}}
+@keyframes c1{0%{background:var(--dot);box-shadow:0 0 .22em var(--dot)}12.5%,to{background:var(--led-off);box-shadow:inset 0 0 0 2px var(--led-ring)}}
+@keyframes c2{0%,20%{background:var(--dot);box-shadow:0 0 .22em var(--dot)}10%,30%,to{background:var(--led-off);box-shadow:inset 0 0 0 2px var(--led-ring)}}
+@keyframes c3{0%,16.667%,33.333%{background:var(--dot);box-shadow:0 0 .22em var(--dot)}8.333%,25%,41.667%,to{background:var(--led-off);box-shadow:inset 0 0 0 2px var(--led-ring)}}
+@keyframes c4{0%,14.286%,28.571%,42.857%{background:var(--dot);box-shadow:0 0 .22em var(--dot)}7.143%,21.429%,35.714%,50%,to{background:var(--led-off);box-shadow:inset 0 0 0 2px var(--led-ring)}}
+/* The phone stays in the pocket: the panel covers its lower part. */
+.pocket{position:relative;height:430px;overflow:hidden}
+.pocket img{position:absolute;left:44px;top:0;width:292px;height:auto;border-radius:22px 22px 0 0;outline:1px solid var(--rule)}
+.pocket::after{content:"";position:absolute;inset:206px 0 0;background:var(--surface);border-radius:4px 4px 46px 46px}
+.pocket i{position:absolute;z-index:1;left:9px;right:9px;top:215px;bottom:9px;border:2px dashed var(--accent);border-radius:2px 2px 38px 38px}
+.pocket i::before{content:"";position:absolute;left:0;right:0;top:20px;border-top:2px dashed var(--accent)}
+.warn{margin-top:72px;border:dashed var(--accent);border-width:2px 0;padding:20px 0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:60px}
+.warn strong{font:600 29px/1.1 var(--head);letter-spacing:-.015em}
+.warn p{max-width:36em}
+section{display:grid;grid-template-columns:300px minmax(0,1fr);gap:60px;padding-top:104px}
+h2{font:600 40px/1 var(--head);letter-spacing:-.025em;text-wrap:balance}
+.rows>*{border-top:2px dashed var(--stitch);padding:18px 0 19px}
+.rows>:first-child{border-top:0;padding-top:4px}
+code{font:inherit;font-weight:600}
+dt,h3{font-size:20px;font-weight:700}
+dd,.rows p{color:var(--muted);max-width:36em}
+ol.rows{list-style:none;padding:0}
+footer{margin-top:112px;border-top:2px dashed var(--accent);padding:24px 0 48px;color:var(--muted);font-size:17px}
+footer p{max-width:54em}footer p+p{margin-top:12px}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr) 300px;gap:40px}.pocket img{left:34px;width:232px}section,.warn{grid-template-columns:210px minmax(0,1fr);gap:40px}}
+@media(max-width:720px){
+body{padding:0 20px}html{font-size:18px}header{padding:20px 0}nav{gap:18px}
+h1{margin-top:36px;font-size:clamp(60px,20vw,96px)}
+.hero{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:26px}.lead{font-size:20px}
+fieldset{margin-top:24px}.pick{gap:6px}.pick label{padding:0 11px;min-width:44px}
+.pocket{width:100%;max-width:380px;margin:0 auto}.pocket img{left:12%;width:76%}
+section,.warn{grid-template-columns:minmax(0,1fr);gap:16px}section{padding-top:76px}.warn{margin-top:48px;gap:8px}
+footer{margin-top:84px}
+}
+@media(prefers-reduced-motion:reduce){:root:has(.pick input:not(#l0):checked) .led{animation:none!important;background:var(--dot);box-shadow:none}}

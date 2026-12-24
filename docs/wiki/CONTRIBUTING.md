@@ -37,11 +37,16 @@ Do not mix types on one page. If content fits two types, create two pages and li
 
 The wiki layout copies the locationjoystick wiki, so a layout change there is ported here. `/maintain-design` reads this line:
 
-Design upstream: ~/Documents/locationjoystick docs/wiki (style.css, wiki-init.js, CONTRIBUTING.md), synced at f8290963. Local: :root colors, nav items, pages, install page, firmware flasher. Structure and writing rules: the `maintain-design` skill, `references/wiki-docs.md`.
+Design upstream: ~/Documents/locationjoystick docs/wiki (style.css, wiki-init.js, CONTRIBUTING.md), synced at f8fba537. Local: `theme.css`, `home.css`, nav items, pages, install page, firmware flasher. Structure and writing rules: the `maintain-design` skill, `references/wiki-docs.md`.
 
-### Landing hero
+### Home page
 
-Only `index.html` uses the `.hero` block (title, intro, buttons, phone screenshot). Other pages start with a plain `h1`.
+`index.html` presents the project. It has its own layout in `home.css` and no sidebar. `getting-started.html` is the tutorial, and the only page with the `.hero` block. Other pages start with a plain `h1`.
+
+- `theme.css` holds the colors, the fonts and the stitched line. Both `home.css` and `style.css` use it. Take the colors from the companion app theme.
+- The last full stop of the headline blinks like the device's status light. When the firmware timings change, change the keyframes in `home.css` too.
+- The old tutorial lived at `/`. The home page sends its old section links to `getting-started.html`. Keep that line.
+- `og.png` is a 1200x630 screenshot of the home page. Capture it again when the headline or the colors change.
 
 ### Screenshots
 
@@ -150,7 +155,7 @@ Rules:
 - **Title:** `<Page name> | pgpemu`. Unique per page. Write `&amp;` for an ampersand.
 - **Description:** one plain sentence under 160 characters. Unique per page.
 - **Canonical:** `https://pgpemu.shrtcts.fr/<page>.html`. The home page uses `https://pgpemu.shrtcts.fr/`. `og:url` repeats the canonical URL.
-- **Social tags:** repeat the title and description. The card type is `summary`, because `icon.png` is square.
+- **Social tags:** repeat the title and description. The card type is `summary`, because `icon.png` is square. The home page uses `og.png` with `summary_large_image`.
 - **Headings:** one `<h1>` per page with a unique `id`. Every `<h2>` and `<h3>` has a unique `id`.
 - **Links and images:** link text names the target. Never "click here" or "more". Every image has `alt` text.
 - **Sitemap:** every real page is listed in `sitemap.xml`. `robots.txt` points to the sitemap and needs no per-page edit.
@@ -159,7 +164,7 @@ Rules:
 
 ## External resources
 
-Pages load nothing from outside the site except DocSearch. The Inter font loads from `docs/wiki/fonts/` on the site itself. The one exception is the pinned ESP Web Tools script on `install.html`, which flashes the device through the browser.
+Pages load nothing from outside the site except DocSearch. The fonts load from `docs/wiki/fonts/` on the site itself. The one exception is the pinned ESP Web Tools script on `install.html`, which flashes the device through the browser.
 
 ---
 

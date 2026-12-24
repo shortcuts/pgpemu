@@ -148,7 +148,8 @@ make wiki-serve   # http://localhost:8080
 
 | File | Purpose |
 |------|---------|
-| `docs/wiki/index.html` | Overview + what you need + quick start |
+| `docs/wiki/index.html` | Home page: what PGPemu is, what you need, questions |
+| `docs/wiki/getting-started.html` | Setup tutorial |
 | `docs/wiki/install.html` | Install and update the firmware with a browser flasher (manifest and binaries in `docs/wiki/firmware/`, generated at deploy by `pages.yml`, not committed) |
 | `docs/wiki/hardware.html` | Which board to buy, wiring, power, printable case |
 | `docs/wiki/tasks.html` | Guides hub. Links the goal-based how-to pages below |
@@ -167,7 +168,9 @@ make wiki-serve   # http://localhost:8080
 | `docs/wiki/changelog.html` | User-facing curated changelog |
 | `docs/wiki/privacy.html` | Privacy policy |
 | `docs/wiki/acknowledgements.html` | Open-source credits |
-| `docs/wiki/style.css` | Single stylesheet — all pages share it |
+| `docs/wiki/theme.css` | Colors, fonts and line style of the whole site |
+| `docs/wiki/style.css` | Layout of every page except the home page |
+| `docs/wiki/home.css` | Layout of the home page |
 | `docs/wiki/wiki-init.js` | Injects the sidebar nav, search, and heading anchors into every page at runtime |
 | `docs/wiki/sitemap.xml` | Lists every real wiki page for search engines; add new pages here |
 | `docs/wiki/robots.txt` | Allows crawling and points to `sitemap.xml` |

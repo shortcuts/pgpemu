@@ -1,0 +1,56 @@
+/* Colours, fonts and line style. The home page and style.css share this file, so both change together. */
+@font-face{
+  font-family:Rokkitt;
+  src:url("fonts/rokkitt.woff2") format("woff2");
+  font-weight:400 800;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Sofia Sans Semi Condensed";
+  src:url("fonts/sofia-sans-semi-condensed.woff2") format("woff2");
+  font-weight:400 800;
+  font-display:swap;
+}
+
+:root{
+  color-scheme:dark light;
+  --bg:       #121317;
+  --surface:  #1B1D23;
+  --border:   #6A6E7B;
+  --rule:     #33363F;
+  --text:     #E9EAEE;
+  --muted:    #8B8E99;
+  --accent:   #45E0C2;
+  --accent-bg:color-mix(in srgb,var(--accent) 10%,transparent);
+  --info:     #6EA8FE;
+  --danger:   #EF5B5B;
+  /* Lines are stitches. The dot is the status light of the device. */
+  --stitch:   color-mix(in srgb,var(--accent) 42%,var(--bg));
+  --walked:   var(--accent);
+  --dot:      #45E0C2;
+  --hair:     2px dashed var(--stitch);
+  --track:    2px dashed;
+  --mono:     ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:     "Sofia Sans Semi Condensed",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --head:     Rokkitt,Rockwell,Georgia,serif;
+  --head-weight:600;
+  --head-track:-0.025em;
+}
+
+/* The typeface runs small and narrow, so the whole rem scale goes up. */
+html{font-size:18px}
+
+@media(prefers-color-scheme:light){
+  :root{
+    --bg:#F1F1EE;
+    --surface:#FFFFFF;
+    --border:#7C7F89;
+    --rule:#DCDCD6;
+    --text:#1A1B1E;
+    --muted:#6B6E77;
+    --accent:#0B7A66;
+    --danger:#C53D3D;
+    --info:#1A56C4;
+    --dot:#12B897;
+  }
+}

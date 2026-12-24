@@ -1,7 +1,7 @@
 (function () {
   var NAV_ITEMS = [
     { group: 'Start', items: [
-      { href: 'index.html', label: 'Getting started' },
+      { href: 'getting-started.html', label: 'Getting started' },
       { href: 'hardware.html', label: 'Hardware' },
       { href: 'install.html', label: 'Install and update firmware' },
     ] },
@@ -33,16 +33,10 @@
     ] },
   ];
 
-  var GROUP_ICONS = {'Start': '<path d=\'M3 8.5 8 3l5 5.5M4.5 7.5V13h7V7.5\'/>',
-    'Use': '<path d=\'M3 3.5h4a1 1 0 0 1 1 1V13a1 1 0 0 0-1-1H3zM13 3.5H9a1 1 0 0 0-1 1V13a1 1 0 0 1 1-1h4z\'/>',
-    'Configure': '<path d=\'M3 5h10M3 11h10\'/><circle cx=\'6\' cy=\'5\' r=\'1.5\'/><circle cx=\'10\' cy=\'11\' r=\'1.5\'/>',
-    'Help': '<circle cx=\'8\' cy=\'8\' r=\'5.5\'/><path d=\'M6.3 6.3a1.8 1.8 0 1 1 2.5 1.7c-.5.3-.8.7-.8 1.2M8 11.3v.2\'/>',
-    'About': '<circle cx=\'8\' cy=\'8\' r=\'5.5\'/><path d=\'M8 7.5v3.5M8 5.2v.1\'/>',
-    'Community': '<circle cx=\'6\' cy=\'6\' r=\'2\'/><path d=\'M2.5 12.5c0-2 1.6-3.2 3.5-3.2s3.5 1.2 3.5 3.2M10.5 4.3a2 2 0 0 1 0 3.4M11.5 9.5c1.2.4 2 1.4 2 3\'/>'};
   var svg = function (body) {
     return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
   };
-  var EXT_ICON = svg('<path d="M6.5 3.5h-3v9h9v-3M9 3h4v4M13 3 7.5 8.5"/>');
+  var EXT_ICON = svg('<path d="M6.500 3.500h-3v9h9v-3M9 3h4v4M13 3 7.500 8.500"/>');
 
   var EXT_ITEMS = [
     { href: 'https://github.com/shortcuts/pgpemu/issues/new?labels=enhancement', label: 'Request a feature' },
@@ -54,22 +48,21 @@
   var navHtml = NAV_ITEMS.map(function (g) {
     var gid = 'nav-group-' + g.group.toLowerCase();
     var hasCurrent = g.items.some(function (item) { return item.href === currentFile; });
-    return '<div role="group" aria-labelledby="' + gid + '"><details' + (hasCurrent ? ' open' : '') + '><summary class="nav-group" id="' + gid + '">' + svg(GROUP_ICONS[g.group]) + g.group + '</summary>' + g.items.map(function (item) {
+    return '<div role="group" aria-labelledby="' + gid + '"><details' + (hasCurrent ? ' open' : '') + '><summary class="nav-group" id="' + gid + '">' + g.group + '</summary>' + g.items.map(function (item) {
       var cls = item.href === currentFile ? ' class="active" aria-current="page"' : '';
       return '<a href="' + item.href + '"' + cls + '>' + item.label + '</a>';
     }).join('') + '</details></div>';
   }).join('');
 
   navHtml += '<span class="nav-sep"></span>';
-  navHtml += '<div role="group" aria-labelledby="nav-group-community"><span class="nav-group" id="nav-group-community">' + svg(GROUP_ICONS.Community) + 'Community</span>'
+  navHtml += '<div role="group" aria-labelledby="nav-group-community"><span class="nav-group" id="nav-group-community">Community</span>'
     + EXT_ITEMS.map(function (item) {
       return '<a class="nav-ext" href="' + item.href + '" target="_blank" rel="noopener">' + item.label + EXT_ICON + '</a>';
     }).join('') + '</div>';
 
   var aside = '<aside class="sidebar">'
     + '<a class="brand" href="index.html">'
-    +   '<img src="icon.png" alt="" width="32" height="32">'
-    +   '<span class="brand-name">pgpemu</span>'
+    +   '<span class="brand-name">PGPemu</span>'
     + '</a>'
     + '<div id="docsearch"></div>'
     + '<button class="nav-toggle-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">'
@@ -235,18 +228,27 @@
     rail.appendChild(fig);
     var railImg = fig.querySelector('img');
     var shown = null;
+    // The landing hero hands its phone to the rail, so wide screens never show two phones side by side.
+    var heroShot = document.querySelector('main .hero-shot');
     // Show the shot of the last section whose top passed the reading line; keep it while text without a shot scrolls by.
     spyFns.push(function () {
-      var cur = shotSections[0];
+      var cur = heroShot || shotSections[0];
       shotSections.forEach(function (s) {
         if (s.getBoundingClientRect().top <= window.innerHeight * 0.3) cur = s;
       });
       if (cur === shown) return;
       shown = cur;
-      var src = cur.querySelector('.shot img');
+      var src = cur === heroShot ? heroShot : cur.querySelector('.shot img');
       railImg.src = src.getAttribute('src');
       railImg.alt = src.alt;
       fig.querySelector('figcaption').textContent = src.alt;
+      // Crossfade with a light blur so the two phone screens read as one change, not two images.
+      if (railImg.animate) {
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        railImg.animate(still ? [{ opacity: 0 }, { opacity: 1 }]
+          : [{ opacity: 0, filter: 'blur(4px)', transform: 'scale(0.98)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+          { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      }
     });
     fig.querySelector('button').addEventListener('click', function () { openBox(railImg); });
     document.querySelectorAll('main .shot img').forEach(function (img) {
@@ -267,7 +269,8 @@
 
   // "On this page" list: the sidebar outline is hidden behind the menu button on phones, so CSS shows this one only there.
   var tocHeads = document.querySelectorAll('main h2[id]:not(.item)');
-  var lead = mainEl.querySelector('h1 + p') || mainEl.querySelector('h1');
+  // On the landing page the list goes after the whole hero, not between its intro paragraphs.
+  var lead = mainEl.querySelector('.hero') || mainEl.querySelector('h1 + p') || mainEl.querySelector('h1');
   if (lead && tocHeads.length >= 2) {
     var toc = document.createElement('nav');
     toc.className = 'page-toc';
